@@ -37,7 +37,11 @@ for (const [id, b] of Object.entries(editions)) {
       (match) => match[1],
     );
     if (process.env.OPEN_SALES === "yes") {
-      assert.ok(links.length);
+      assert.equal(links.length, 2);
+      if (process.env.SHOW_ART !== "no") {
+        assert.ok(html.includes("/cover.jpg"));
+        assert.deepEqual(readFileSync(dir + "/cover.jpg"), readFileSync("storefront/" + id + ".jpg"));
+      }
       for (const link of links)
         assert.equal(createHash("sha256").update(link).digest("hex"), b.checkoutHash);
     } else assert.equal(html.includes("whop.com/checkout/"), false);

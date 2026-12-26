@@ -13,7 +13,10 @@ const detect = project === "baxhen-liberdade" ? "pt" : project === "baxhen-freed
 const code = isCloud ? (process.env.EDITION || detect) : process.argv[2];
 if (!["pt", "en"].includes(code)) throw Error("Use pt or en");
 const env = { ...process.env, EDITION: code, NEXT_TELEMETRY_DISABLED: "1" };
-const art = "jackets/" + code + ".jpg";
+const selling = env.OPEN_SALES === "yes";
+if (selling && !env.SHOW_ART) env.SHOW_ART = "yes";
+// Live builds only use the small, finished book covers for the storefront.
+const art = (selling ? "storefront/" : "jackets/") + code + ".jpg";
 if (existsSync("public/cover.jpg")) {
   mkdirSync("release", { recursive: true });
   renameSync("public/cover.jpg", "release/previous-" + Date.now() + ".jpg");
@@ -36,7 +39,9 @@ const other = editions[code === "pt" ? "en" : "pt"];
 if (!html.includes(selected.host) || !html.includes(selected.list)
   || html.includes(other.list)
   || (env.OPEN_SALES === "yes" ? (!env.WHOP_CHECKOUT || !html.includes(env.WHOP_CHECKOUT)) : html.includes("whop.com/checkout/"))
-  || existsSync("out/cover.jpg") !== (env.SHOW_ART === "yes")) {
+  || existsSync("out/cover.jpg") !== (env.SHOW_ART === "yes")
+  || (env.SHOW_ART === "yes" && (!html.includes("/cover.jpg")
+    || !readFileSync("out/cover.jpg").equals(readFileSync(art))))) {
   throw Error("Edition, purchase link or cover gating failed");
 }
 if (isCloud) process.exit(0);
