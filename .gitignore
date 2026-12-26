@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+release/
+.netlify/
+.env*
+*.log
+*.tsbuildinfo
+*.pdf
+*.epub
+*.docx
+public/cover.jpg
+public/inside.jpg
+public/sample.pdf

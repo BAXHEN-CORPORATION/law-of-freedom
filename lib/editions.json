@@ -1,0 +1,32 @@
+{
+  "pt": {
+    "host": "liberdade.baxhen.com",
+    "lang": "pt-BR",
+    "name": "A Lei da Liberdade",
+    "line": "A Lei da",
+    "last": "Liberdade",
+    "subtitle": "Como escolher o que é certo quando você ainda não sabe tudo",
+    "price": "€ 7",
+    "currency": "EUR",
+    "list": "PLV5o6aRqj1W5AYpPqWQAOt5z29D-iLUuc",
+    "slug": "lei-da-liberdade-pt",
+    "checkout": "",
+    "kindle": "",
+    "paperback": ""
+  },
+  "en": {
+    "host": "freedom.baxhen.com",
+    "lang": "en-US",
+    "name": "The Law of Freedom",
+    "line": "The Law of",
+    "last": "Freedom",
+    "subtitle": "How to Choose What’s Right Before You Have All the Answers",
+    "price": "US$ 7",
+    "currency": "USD",
+    "list": "PLV5o6aRqj1W44a3zGiYqgx2Wrh-G-_o-y",
+    "slug": "law-of-freedom-en",
+    "checkout": "",
+    "kindle": "",
+    "paperback": ""
+  }
+}
