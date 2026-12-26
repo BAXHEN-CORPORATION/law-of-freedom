@@ -10,9 +10,9 @@
     "currency": "EUR",
     "list": "PLV5o6aRqj1W5AYpPqWQAOt5z29D-iLUuc",
     "slug": "lei-da-liberdade-pt",
-    "checkout": "",
     "kindle": "",
-    "paperback": ""
+    "paperback": "",
+    "checkoutHash": "02b8d26a3f5099a831460e0a85c5a7d5c4a14e97d5b0941966f9fdc259f1e810"
   },
   "en": {
     "host": "freedom.baxhen.com",
@@ -25,8 +25,8 @@
     "currency": "USD",
     "list": "PLV5o6aRqj1W44a3zGiYqgx2Wrh-G-_o-y",
     "slug": "law-of-freedom-en",
-    "checkout": "",
     "kindle": "",
-    "paperback": ""
+    "paperback": "",
+    "checkoutHash": "e81e965952e350306f306b89b5f5d801eb3ba68335c9c958fcedda0533a6fad9"
   }
 }

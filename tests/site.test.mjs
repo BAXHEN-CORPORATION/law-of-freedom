@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 const editions = JSON.parse(readFileSync("lib/editions.json", "utf8"));
 for (const [id, b] of Object.entries(editions)) {
   test(id, () => {
@@ -31,9 +32,14 @@ for (const [id, b] of Object.entries(editions)) {
       ),
       false,
     );
-    assert.ok(
-      !html.includes('href="https://whop.com') ||
-        (html.includes(b.checkout) && b.checkout.length > 0),
+    const links = Array.from(
+      html.matchAll(/href="(https:\/\/whop\.com\/checkout\/[^"]+)"/g),
+      (match) => match[1],
     );
+    if (process.env.OPEN_SALES === "yes") {
+      assert.ok(links.length);
+      for (const link of links)
+        assert.equal(createHash("sha256").update(link).digest("hex"), b.checkoutHash);
+    } else assert.equal(html.includes("whop.com/checkout/"), false);
   });
 }

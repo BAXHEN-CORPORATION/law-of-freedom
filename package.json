@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build --webpack",
+    "build": "node scripts/edition.mjs netlify",
     "build:pt": "node scripts/edition.mjs pt",
     "build:en": "node scripts/edition.mjs en",
     "build:all": "pnpm build:pt && pnpm build:en",
