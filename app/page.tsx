@@ -51,6 +51,49 @@ function Purchase() {
     </span>
   );
 }
+function Paperback() {
+  if (!live || !b.paperback) return null;
+  return (
+    <section className="print" id="paperback" aria-labelledby="print-title">
+      <div className="wrap">
+        <div className="print-heading">
+          <p className="eyebrow">
+            {pt ? "Capa comum · 44 páginas" : "Paperback · 44 pages"}
+          </p>
+          <h2 id="print-title">
+            {pt ? "Prefere ler " : "Prefer reading "}
+            <i>{pt ? "em papel?" : "on paper?"}</i>
+          </h2>
+        </div>
+        <div className="desk" aria-hidden="true">
+          <Proof />
+          <span className="pencil" />
+        </div>
+        <div className="print-copy">
+          <p>
+            {pt
+              ? "Anote na margem o que você faria hoje. Quando voltar a essa página, veja o que mudou."
+              : "Write what you’d do today in the margin. When you come back to that page, see what’s changed."}
+          </p>
+          <a
+            className="buy"
+            href={b.paperback}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {pt ? "Comprar na Amazon" : "Buy on Amazon"}
+            <ArrowUpRight size={18} />
+          </a>
+          <p className="fine">
+            {pt
+              ? "Consulte o preço e a entrega na Amazon.es."
+              : "See Amazon.com for pricing and shipping."}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
 function Proof() {
   return (
     <div className="jacket" aria-hidden="true">
@@ -145,12 +188,20 @@ export default function Page() {
                     <ArrowDown size={17} />
                   </a>
                 )}
+                {live && b.paperback && (
+                  <a className="buy print-link" href="#paperback">
+                    {pt ? "Ver livro impresso" : "View paperback"}
+                    <ArrowDown size={18} />
+                  </a>
+                )}
                 <Series />
               </div>
-              <p className="fine">
-                {!live && (pt ? "Em breve · " : "Coming soon · ")}PDF ·{" "}
-                {b.price} · {pt ? "Pagamento único" : "One-time purchase"}
-              </p>
+              {(!live || !b.paperback) && (
+                <p className="fine">
+                  {!live && (pt ? "Em breve · " : "Coming soon · ")}PDF ·{" "}
+                  {b.price} · {pt ? "Pagamento único" : "One-time purchase"}
+                </p>
+              )}
             </div>
           </div>
         </section>
@@ -205,15 +256,11 @@ export default function Page() {
                   ? "Compra única pela Whop. Os impostos aplicáveis aparecem no checkout."
                   : "One-time payment through Whop. Applicable taxes are shown at checkout."}
               </p>
-              {live &&
-                [b.kindle, b.paperback].map((link, i) =>
-                  link ? (
-                    <a className="store" href={link} key={link}>
-                      {i ? (pt ? "Capa comum" : "Paperback") : "Kindle"} ·
-                      Amazon <ArrowUpRight size={15} />
-                    </a>
-                  ) : null,
-                )}
+              {live && b.kindle && (
+                <a className="store" href={b.kindle}>
+                  Kindle · Amazon <ArrowUpRight size={15} />
+                </a>
+              )}
               <hr />
               <p>
                 {pt
@@ -224,6 +271,7 @@ export default function Page() {
             </div>
           </div>
         </section>
+        <Paperback />
       </main>
       <footer>
         <div className="wrap">
